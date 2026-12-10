@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Pro – Sales Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login / Register (simulated) -->
+  <div id="auth" class="auth">
+    <form id="authForm" class="auth-card">
+      <h1><i class="fa-solid fa-chart-line"></i> Sales Pro</h1>
+      <p id="authHint">Sign in to manage your sales</p>
+      <input id="authName" placeholder="Full name" class="hidden">
+      <input id="authEmail" type="email" placeholder="Email" value="admin@salespro.com" required>
+      <input id="authPass" type="password" placeholder="Password" value="admin123" required>
+      <button class="btn" type="submit" id="authBtn">Sign in</button>
+      <a href="#" id="authToggle">New here? Create an account</a>
+      <small>Demo: admin@salespro.com / admin123</small>
+    </form>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand"><i class="fa-solid fa-chart-line"></i> Sales Pro</div>
+    <ul class="nav-links">
+      <li><a href="#dashboard" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+      <li><a href="#orders"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+      <li><a href="#invoices"><i class="fa-solid fa-file-invoice-dollar"></i> Invoices</a></li>
+      <li><a href="#customers"><i class="fa-solid fa-users"></i> Customers</a></li>
+      <li><a href="#products"><i class="fa-solid fa-boxes-stacked"></i> Products</a></li>
+      <li><a href="#reports"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="top-bar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <span id="userName" class="user"></span>
+        <button class="icon-btn" id="logoutBtn" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="stats" id="stats"></div>
+      <div class="grid-2">
+        <div class="panel"><h3>Revenue by month</h3><canvas id="revChart" height="220"></canvas></div>
+        <div class="panel"><h3>Top products</h3><ul id="topProducts" class="rank"></ul></div>
+      </div>
+      <div class="panel"><h3>Recent orders</h3><div class="table-wrap"><table id="recentTable"></table></div></div>
+    </section>
+
+    <section id="orders" class="page">
+      <div class="toolbar">
+        <input id="orderSearch" placeholder="Search by order # or customer">
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option>pending</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option>
+        </select>
+        <button class="btn ghost" id="exportBtn"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+        <button class="btn" id="newOrderBtn"><i class="fa-solid fa-plus"></i> Create order</button>
+      </div>
+      <div class="panel"><div class="table-wrap"><table id="ordersTable"></table></div></div>
+    </section>
+
+    <section id="invoices" class="page">
+      <div class="panel"><div class="table-wrap"><table id="invoicesTable"></table></div></div>
+    </section>
+
+    <section id="customers" class="page">
+      <div class="toolbar"><button class="btn" id="newCustomerBtn"><i class="fa-solid fa-user-plus"></i> Add customer</button></div>
+      <div class="panel"><div class="table-wrap"><table id="customersTable"></table></div></div>
+    </section>
+
+    <section id="products" class="page">
+      <div class="toolbar"><button class="btn" id="newProductBtn"><i class="fa-solid fa-plus"></i> Add product</button></div>
+      <div class="panel"><div class="table-wrap"><table id="productsTable"></table></div></div>
+    </section>
+
+    <section id="reports" class="page">
+      <div class="grid-2">
+        <div class="panel"><h3>Sales by product</h3><ul id="byProduct" class="rank"></ul></div>
+        <div class="panel"><h3>Sales by region</h3><ul id="byRegion" class="rank"></ul></div>
+      </div>
+      <div class="panel"><h3>Orders by status</h3><div id="byStatus" class="status-row"></div></div>
+    </section>
+  </main>
+
+  <!-- Modal used for forms, order detail and invoice -->
+  <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
